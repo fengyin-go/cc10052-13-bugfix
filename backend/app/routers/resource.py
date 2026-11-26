@@ -94,5 +94,19 @@ def create_entry(module: str, payload: EntryPayload) -> ActionResult:
 @router.post("/{module}/{entry_id}/actions", response_model=ActionResult)
 def run_action(module: str, entry_id: int, payload: ActionPayload) -> ActionResult:
     service = require_service(module)
-    entry, message = service.run_action(entry_id, payload.action.strip())
-    return ActionResult(ok=entry is not None, message=message, entry=entry)
+    outcome = service.dispatch(entry_id, payload.action.strip(), payload.context())
+    if isinstance(outcome, tuple):
+        # 兼容领域服务仍返回 (entry, message) 二元组的情况。
+        entry, message = outcome
+        outcome = {"ok": entry is not None, "message": message, "entry": entry}
+    entry = outcome.get("entry")
+    message = str(outcome.get("message", ""))
+    ok = bool(outcome.get("ok", entry is not None))
+    return ActionResult(
+        ok=ok,
+        message=message,
+        entry=entry,
+        errorType=outcome.get("errorType") or outcome.get("code"),
+        duplicate=outcome.get("duplicate"),
+        result=outcome.get("result"),
+    )

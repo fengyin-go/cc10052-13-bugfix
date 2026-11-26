@@ -59,6 +59,16 @@ class BaseModuleService:
         rows.append(entry)
         return entry, []
 
+    def dispatch(
+        self, entry_id: int, action: str, context: dict[str, Any] | None = None
+    ) -> dict[str, Any]:
+        """动作统一入口：默认兼容旧的 (entry, message) 二元组 run_action。
+
+        富领域服务可覆盖本方法，返回带 ok/errorType/结构化 result 的字典。
+        """
+        entry, message = self.run_action(entry_id, action)
+        return {"ok": entry is not None, "message": message, "entry": entry}
+
     def run_action(self, entry_id: int, action: str) -> tuple[dict[str, Any] | None, str]:
         entry = store.find(self.MODULE, entry_id)
         if entry is None:

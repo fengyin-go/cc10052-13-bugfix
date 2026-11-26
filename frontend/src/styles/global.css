@@ -70,3 +70,52 @@ body { margin: 0; background: #f6f8fb; color: #1f2937; }
 .analysis-chart { display: flex; align-items: flex-end; gap: 8px; height: 160px; padding: 12px 0; }
 .analysis-bar { flex: 1; border-radius: 4px 4px 0 0; background: var(--brand); min-width: 24px; position: relative; transition: height 0.4s; }
 .analysis-bar span { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--muted); white-space: nowrap; }
+
+/* ===== 样本量核对：结果分类、凭据与处置单 ===== */
+.action-banner { display: flex; gap: 8px; align-items: baseline; border: 1px solid var(--border); border-left-width: 4px; background: #fff; border-radius: 8px; padding: 10px 12px; margin: 0 0 12px; font-size: 13px; }
+.action-banner .banner-kind { flex: none; font-weight: 700; }
+.action-banner.banner-format { border-left-color: #f79009; background: #fffaeb; color: #b54708; }
+.action-banner.banner-pass, .action-banner.banner-success { border-left-color: #12b76a; background: #ecfdf3; color: #027a48; }
+.action-banner.banner-over { border-left-color: #f04438; background: #fef3f2; color: #b42318; }
+.action-banner.banner-error { border-left-color: #b42318; background: #fef3f2; color: #b42318; }
+.action-banner.banner-info { border-left-color: #1f6feb; background: #eff8ff; color: #175cd3; }
+.evidence-cell { min-width: 230px; font-size: 12px; }
+.evi-line { margin-bottom: 3px; display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
+.evi-label { color: var(--muted); flex: none; }
+.evi-sub { color: var(--muted); }
+.corrected-line { color: #b54708; }
+.plan-verified { color: #027a48; }
+.result-badge { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px; font-size: 12px; border: 1px solid transparent; }
+.badge-format { background: #fffaeb; color: #b54708; border-color: #fedf89; }
+.badge-pass { background: #ecfdf3; color: #027a48; border-color: #abefc6; }
+.badge-over { background: #fef3f2; color: #b42318; border-color: #fda29b; }
+.badge-idle { background: #f2f4f7; color: #475467; border-color: #d0d5dd; }
+.hint-ok { color: #027a48; }
+.hint-bad { color: #b42318; }
+.disposition-panel { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+.disposition-panel h3 { margin: 0 0 8px; font-size: 14px; }
+.disposition-item { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 6px 0; border-top: 1px dashed var(--border); font-size: 13px; }
+.dsp-code { font-weight: 700; }
+.dsp-status { color: #b54708; }
+.dsp-person, .dsp-continue { color: var(--muted); }
+.dsp-actions { display: inline-flex; gap: 10px; margin-left: auto; }
+.detail-link { margin-left: 8px; }
+.detail-modal { width: min(820px, 100%); }
+.detail-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.detail-head h3 { margin: 0; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px 16px; margin: 10px 0; }
+.detail-item dt { font-size: 12px; color: var(--muted); }
+.detail-item dd { margin: 2px 0 6px; font-size: 13px; word-break: break-all; }
+.basis-line { background: #f8fafc; border-radius: 6px; padding: 8px 10px; font-size: 13px; margin: 8px 0; }
+.credential-box, .disposition-detail { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin: 10px 0; background: #fcfcfd; }
+.credential-box h4, .disposition-detail h4, .correction-form h4 { margin: 0 0 8px; font-size: 14px; }
+.review-conclusion { color: #b54708; background: #fffaeb; border-radius: 6px; padding: 8px 10px; font-size: 13px; }
+.recompute-conclusion { color: #175cd3; background: #eff8ff; border-radius: 6px; padding: 8px 10px; font-size: 13px; }
+.correction-form { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; border-top: 1px dashed var(--border); padding-top: 10px; margin-top: 10px; }
+.correction-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.correction-form input { padding: 7px 9px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; min-width: 180px; }
+.modal-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.plan-check-line { font-size: 13px; color: #027a48; }
+.generic-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
+@media (max-width: 900px) { .detail-grid { grid-template-columns: 1fr 1fr; } }
+.clickable-row { cursor: pointer; }
